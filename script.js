@@ -131,8 +131,8 @@ async function handleFormSubmit(e) {
         
         console.log('Dati form:', data);
         
-        // Simula invio API
-        await simulateFormSubmission(data);
+        // Invio reale a Netlify Forms
+        await submitFormData(data);
         
         // Successo
         showNotification('Richiesta inviata con successo! Ti contatteremo presto.', 'success');
@@ -148,19 +148,23 @@ async function handleFormSubmit(e) {
     }
 }
 
-// Simula invio form (sostituire con API reale)
-async function simulateFormSubmission(data) {
-    // Simula delay rete
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    // Qui andrebbe la chiamata API reale
-    // const response = await fetch('/api/contact', {
-    //     method: 'POST',
-    //     headers: { 'Content-Type': 'application/json' },
-    //     body: JSON.stringify(data)
-    // });
-    
-    return { success: true };
+// Invio reale del form a Netlify Forms
+async function submitFormData(data) {
+    const body = new URLSearchParams();
+    body.append('form-name', 'preventivo');
+    Object.entries(data).forEach(([key, value]) => {
+        body.append(key, value);
+    });
+
+    const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+    });
+
+    if (!response.ok) {
+        throw new Error('Invio non riuscito');
+    }
 }
 
 // Sistema notifiche
