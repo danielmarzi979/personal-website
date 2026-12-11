@@ -359,6 +359,16 @@ body {
     display: block;
 }
 
+.service-img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 0 auto 1.5rem;
+    display: block;
+    box-shadow: var(--ombra-leggera);
+}
+
 .service-card h3 {
     font-size: 1.4rem;
     font-weight: 600;
