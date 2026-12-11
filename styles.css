@@ -226,6 +226,24 @@ body {
     box-shadow: var(--ombra-media);
 }
 
+.btn-brand {
+    background-color: var(--rosso-em);
+    color: var(--bianco);
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.btn-brand:hover {
+    background-color: var(--bordeaux);
+    transform: translateY(-2px);
+    box-shadow: var(--ombra-media);
+}
+
 .full-width {
     width: 100%;
 }
